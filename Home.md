@@ -5,4 +5,4 @@ You should be able to find all the info you need related to electricity and codi
 
 List of available wiki pages is below.
 
-[Basic electricity & Coding standards](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Basic-electricity-&-Coding-standards)
+1. [Basic electricity & Coding standards](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Basic-electricity-&-Coding-standards)
