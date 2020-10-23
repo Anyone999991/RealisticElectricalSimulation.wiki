@@ -1,8 +1,11 @@
 # Electrical system basics
 ## Power transfer
 
-For transfering power data (i.e. Voltage & Current) to an appliance, a table is used with these keys: Index 1 = **Voltage**, Index 2 = **Current**
-(The values in these tables MAY change in the future)
+For transfering power data (i.e. Voltage & Current) to an appliance, a table is used with these keys: Name **"Volt"** (MUST be a string) - **Voltage**, Name **"Cur"** (Same applies here) - **Current**.
+
+
+Additionally, it is currently being planned to add three more keys to these tables (names are not specified yet). First one is current type - AC or DC.
+Second is AC frequency (in Hz). Third is phase count (1 - 3 phase wires). We don't know what we will do with the 3 phase wiring yet, as there are both non-neutral and neutral cable types.
 
 ## Current draw
 
