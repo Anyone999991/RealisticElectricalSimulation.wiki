@@ -1,10 +1,10 @@
 # System overview
-The current system relies on the use of custom scripts (functions), that each serve a specific purpose (depending the appliance you are creating). The functions are made to be compatible with as many appliances as possible.  
+The current system relies on the use of custom scripts (functions), that each serve a specific purpose (depending on the appliance you are creating). The functions are made to be compatible with as many appliances as possible.  
 The function output is _always_ a table containing all the important data it should return.
 
 ## Variables and their outputs
 This block contains most of the variables the functions output and their info. Split into individual ones for convenience.  
-Syntax is Var name - Key name - Var description (as of now, all variables returned are _numbers_)
+Syntax: Var name (additional note) - Key name - Var description (as of now, all variables returned are _numbers_)
 
 ### Generators
 * Voltage - "Volt" - The voltage being produced by the generator
@@ -14,7 +14,7 @@ Syntax is Var name - Key name - Var description (as of now, all variables return
 * PhaseCount (Alternators only) - "PhaseCount" - The output phase count
 * RotorLoad - "Load" - The torque being created on the rotor (shaft) of the generator (Nm)
 
-## Example of an alternator script usage
+# Example of an alternator script usage
 
 `ALT_DATA = alternator(...)` -Calling the function and gathering it's data in a var  
 `Voltage = ALT_DATA["Volt", number]` -Assigning the produced voltage from the alternator to another var  
