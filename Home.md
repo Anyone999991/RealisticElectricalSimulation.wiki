@@ -10,4 +10,4 @@ It's main purpose is to simulate real world electronics in garry's mod. Applianc
 
 ## Wiki page list
 
-1. [Basic electricity & standards](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Basic-electricity-&-standards)
+1. [Standards of power transfer](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Standards-of-power-transfer)
