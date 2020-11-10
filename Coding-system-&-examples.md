@@ -14,6 +14,7 @@ Syntax: Var name (additional note) - Key name - Var description (as of now, all 
 * Frequency (Alternators only) - "Freq" - The frequency of the output current
 * PhaseCount (Alternators only) - "PhaseCount" - The output phase count
 * RotorLoad - "Load" - The torque being created on the rotor (shaft) of the generator (Nm)
+* ExcNegative - "ExcNegative" (Excitated generators only) - The negative terminal of the excitation power input (excitation current draw, called Negative because it's DC)
 
 # Example of an alternator script usage
 
