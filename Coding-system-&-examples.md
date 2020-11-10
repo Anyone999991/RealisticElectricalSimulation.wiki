@@ -1,6 +1,7 @@
 # System overview
 The current system relies on the use of custom scripts (functions), that each serve a specific purpose (depending on the appliance you are creating). The functions are made to be compatible with as many appliances as possible.  
 The function output is _always_ a table containing all the important data it should return.
+NOTE: This page is currently WIP
 
 ## Variables and their outputs
 This block contains most of the variables the functions output and their info. Split into individual ones for convenience.  
