@@ -10,7 +10,12 @@ This block contains all the available functions, their inputs and their outputs.
 
 ## Function list and inputs
 List of all currently available functions and their input data.  
-Info syntax: Var name - Var pos - Info
+Info syntax: Var name - Var pos - Info  
+**Jump to function list:**
+* [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-&-examples#permanent-magnet-alternator)
+* [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-&-examples#excitated-alternator)
+* [permDynamo]() - Not done
+* [excitatedDynamo]() - Not done
 
 ### Permanent magnet alternator
 _Name & Inputs:_ `permAlternator(GenRPM, RunningFreq, NEUTRAL, WindingNominalVoltage, WindingResistance, PolePairCount, StatorPhaseCount, MaxResTorque)`
