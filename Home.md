@@ -11,4 +11,4 @@ It's main purpose is to simulate real world electronics in garry's mod. Applianc
 ## Wiki page list
 
 1. [Standards of power transfer](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Standards-of-power-transfer)
-2. [Coding system & examples](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-&-examples)
+2. [Coding system, functions and usage examples](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples)
