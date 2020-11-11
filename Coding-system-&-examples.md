@@ -5,9 +5,42 @@ The current system relies on the use of custom scripts (functions), that each se
 The function output is _always_ a table containing all the important data it should return.  
 _Important:_ All E2s should run at **100 ms** intervals, as that is the interval that allows both smooth holo operation and makes math very easy. If you do run an E2 at higher or lower intervals, don't yell at me for the script not performing how it should.
 
-## Variables and their outputs
-This block contains most of the variables the functions output and their info. Split into individual ones for convenience.  
-Syntax: Var name (additional note) - Key name - Var description (as of now, all variables returned are _numbers_)
+# Function overview
+This block contains all the available functions, their inputs and their outputs. Inputs are always per function, outputs are per funtion "group", as many functions can have the same outputs.
+
+## Function list and inputs
+List of all currently available functions and their input data.  
+Info syntax: Var name - Var pos - Info
+
+### Permanent magnet alternator
+_Name & Inputs:_ `permAlternator(GenRPM, RunningFreq, NEUTRAL, WindingNominalVoltage, WindingResistance, PolePairCount, StatorPhaseCount, MaxResTorque)`
+
+_Input info:_
+* GenRPM - 1 - The alternator rotor RPM (coming from some sort of engine)
+* RunningFreq - 2 - The frequency of the output current at nominal RPM
+* NEUTRAL - 3 - The neutral terminal of the alternator (see [Standards of power transfer](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Standards-of-power-transfer) for more info)
+* WindingNominalVoltage - 4 - Nominal induced voltage of the stator winding at nominal rotor RPM
+* WindingResistance - 5 - Resistance of the winding, determines maximum current output (I = U/R, note that this is resistance PER phase)
+* PolePairCount - 6 - The amount of pole-pairs in the stator (per phase). This, together with the running frequency, sets the nominal rotor RPM, according to the formula   
+`n = (f * 60) / p`, where n = RPM, f = frequency and p = pole-pair count
+* StatorPhaseCount - The amount of phases of the alternator (1 or 3, 2 is forbidden)
+* MaxResTorque - 7 - Maximum resistive torque that can be produced on the rotor at nominal load (keep in mind that the torque WILL go over this value if extreme loads are present)
+
+### Excitated alternator
+_Name & Inputs:_ `excitatedAlternator(GenRPM, EXC_POSITIVE:table, ExcWindVolt, ExcWindRes, RunningFreq, NEUTRAL, WindingNominalVoltage, WindingResistance, PolePairCount, StatorPhaseCount, MaxResTorque)`  
+
+_Input info:_
+* GenRPM - 1 - Same as the permAlternator one
+* EXC_POSITIVE - 2 - The power input of the excitation coil (DC ONLY)
+* ExcWindVolt - 3 - Nominal voltage of the excitation coil winding
+* ExcWindRes - 4 - Excitation coil winding resistance (determines the operating current of the excitation coil)
+* All the other inputs are the same as that of the perm. magnet alternator
+
+
+
+## Function outputs
+Information about the function outputs. Split into function groups, as described in [Function overview].  
+Syntax: Var name (additional info) - Key name - Var description (as of now, all variables returned are _numbers_)
 
 ### Generators
 * Voltage - "Volt" - The voltage being produced by the generator
