@@ -14,8 +14,8 @@ Info syntax: Var name - Var pos - Info
 **Jump to function list:**
 * [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#permanent-magnet-alternator)
 * [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#excitated-alternator)
-* [permDynamo]() - Not done
-* [excitatedDynamo]() - Not done
+* [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system%2C-functions-and-usage-examples/_edit#permanent-magnet-dynamo)
+* [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system%2C-functions-and-usage-examples/_edit#excitated-dynamo)
 
 ### Permanent magnet alternator
 _Name & Inputs:_ `permAlternator(GenRPM, RunningFreq, NEUTRAL, WindingNominalVoltage, WindingResistance, PolePairCount, StatorPhaseCount, MaxResTorque)`
@@ -41,7 +41,21 @@ _Input info:_
 * ExcWindRes - 4 - Excitation coil winding resistance (determines the operating current of the excitation coil)
 * All the other inputs are the same as that of the perm. magnet alternator
 
+### Permanent magnet dynamo
+_Name & Inputs:_ `permDynamo(GenRPM, NominalRPM, NEGATIVE, WindingNominalVoltage, WindingResistance, MaxResTorque)`
 
+_Input info:_
+* GenRPM - 1 - Same as before, the RPM of the rotor
+* NominalRPM - 2 - The nominal running RPM of the dynamo (god damn it why do I have to use a var for this instead of something more realistic)
+* NEGATIVE - 3 - Negative terminal of the dynamo (see [Standards of power transfer](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Standards-of-power-transfer) for more info)
+* All other inputs are identical to that of the alternator
+
+### Excitated dynamo
+_Name & Inputs:_ `excitatedDynamo(GenRPM, NominalRPM, EXC_POSITIVE:table, ExcWindVolt, ExcWindRes, NEGATIVE, WindingNominalVoltage, WindingResistance, MaxResTorque)`
+
+_Input info:_
+* Excitation related inputs match those of the excitated alternator
+* All other inputs match those of the permanent magnet dynamo
 
 ## Function outputs
 Information about the function outputs. Split into function groups, as described in [Function overview].  
