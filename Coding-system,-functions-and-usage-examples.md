@@ -14,8 +14,8 @@ Info syntax: Var name - Var pos - Info
 **Jump to function list:**
 * [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#permanent-magnet-alternator)
 * [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#excitated-alternator)
-* [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system%2C-functions-and-usage-examples/_edit#permanent-magnet-dynamo)
-* [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system%2C-functions-and-usage-examples/_edit#excitated-dynamo)
+* [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#permanent-magnet-dynamo)
+* [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#excitated-dynamo)
 
 ### Permanent magnet alternator
 _Name & Inputs:_ `permAlternator(GenRPM, RunningFreq, NEUTRAL, WindingNominalVoltage, WindingResistance, PolePairCount, StatorPhaseCount, MaxResTorque)`
