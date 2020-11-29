@@ -6,11 +6,11 @@ The function output is _always_ a table containing all the important data it sho
 _Important:_ All E2s should run at **100 ms** intervals, as that is the interval that allows both smooth holo operation and makes math very easy. If you do run an E2 at higher or lower intervals, don't yell at me for the script not performing how it should.
 
 # Function overview
-This block contains all the available functions, their inputs and their outputs. Inputs are always per function, outputs are per funtion "group", as many functions can have the same outputs.
+This block contains all the available functions, basic info about them, their inputs and their outputs. Inputs are always per function, outputs are per funtion "group", as many functions can have the same outputs.
 
 ## Function list and inputs
 List of all currently available functions and their input data.  
-Info syntax: Var name - Var pos - Info  
+Input info syntax: Var name - Var pos - Info  
 **Jump to function list:**
 * [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#permanent-magnet-alternator)
 * [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#excitated-alternator)
@@ -18,6 +18,8 @@ Info syntax: Var name - Var pos - Info
 * [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#excitated-dynamo)
 
 ### Permanent magnet alternator
+_Overview:_ An alternator (a generator that produces AC current) with permanent magnets in the rotor (the magnets produce constant magnetic fields, therefor voltage is induced into the winding without the need of any external source).
+
 _Name & Inputs:_ `permAlternator(GenRPM, RunningFreq, NEUTRAL, WindingNominalVoltage, WindingResistance, PolePairCount, StatorPhaseCount, MaxResTorque)`
 
 _Input info:_
@@ -32,6 +34,8 @@ _Input info:_
 * MaxResTorque - 7 - Maximum resistive torque that can be produced on the rotor at nominal load (keep in mind that the torque WILL go over this value if extreme loads are present)
 
 ### Excitated alternator
+_Overview:_ An alternator (a generator that produces AC current) with a coil in the rotor (requires external power to produce magnetic fields which induce voltage into the stator winding, also known as "excitation").
+
 _Name & Inputs:_ `excitatedAlternator(GenRPM, EXC_POSITIVE:table, ExcWindVolt, ExcWindRes, RunningFreq, NEUTRAL, WindingNominalVoltage, WindingResistance, PolePairCount, StatorPhaseCount, MaxResTorque)`  
 
 _Input info:_
@@ -42,6 +46,8 @@ _Input info:_
 * All the other inputs are the same as that of the perm. magnet alternator
 
 ### Permanent magnet dynamo
+_Overview:_ A dynamo (a generator that produces DC current) with permanent magnets in the rotor (see [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#permanent-magnet-alternator) for more info).
+
 _Name & Inputs:_ `permDynamo(GenRPM, NominalRPM, NEGATIVE, WindingNominalVoltage, WindingResistance, MaxResTorque)`
 
 _Input info:_
@@ -51,11 +57,36 @@ _Input info:_
 * All other inputs are identical to that of the alternator
 
 ### Excitated dynamo
+_Overview:_ A dynamo (a generator that produces DC current) with a coil in the rotor (see [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#excitated-alternator) for more info).
+
 _Name & Inputs:_ `excitatedDynamo(GenRPM, NominalRPM, EXC_POSITIVE:table, ExcWindVolt, ExcWindRes, NEGATIVE, WindingNominalVoltage, WindingResistance, MaxResTorque)`
 
 _Input info:_
 * Excitation related inputs match those of the excitated alternator
 * All other inputs match those of the permanent magnet dynamo
+
+### DC Appliance
+_Overview:_ An appliance is a basic script which allows you to turn the power from this system into a value ranging from 0 to 1. Use it to power anything that doesn't need a motor or any of the fancier scripts (for example a display). (This one is DC only)
+
+_Name & Inputs:_ `applianceDC(POWER_IN:table, ApplianceVoltage, ApplianceResistance, DmgWorkDrop, Dead)`
+
+_Input info:_
+* POWER_IN - 1 - The power input of the appliance
+* ApplianceVoltage - 2 - The nominal running voltage of the appliance
+* ApplianceResistance - 3 - The appliance nominal resistance (sets the current draw)
+* DmgWorkDrop - 4 - Appliance work drop due to damage (will be more discussed in function usage (PAGE NOT DONE YET))
+* Dead - 5 - Tells the script if the appliance is operational or not
+
+### AC Appliance
+_Overview:_ An appliance that runs only on AC, otherwise it is identical to the DC one.
+
+_Name & Inputs:_ `applianceAC(POWER_IN:table, ApplianceVoltage, ApplianceResistance, RunningFreq, PhaseCount, DmgWorkDrop, Dead)`
+
+_Input info:_
+* First three inputs are identical to the DC appliance
+* RunningFreq - 4 - The running frequency of the appliance (Hz)
+* PhaseCount - 5 - Amount of phases the appliance runs on
+* Last two inputs are the same as DC too
 
 ## Function outputs
 Information about the function outputs. Split into function groups, as described in [Function overview].  
