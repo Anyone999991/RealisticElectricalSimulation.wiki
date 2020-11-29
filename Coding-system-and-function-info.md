@@ -75,13 +75,3 @@ Syntax: Var name (additional info) - Key name - Var description (as of now, all 
 * NEUTRAL (AC only) - "NEUTRAL" - The neutral terminal of the appliance (current draw for AC circuits)
 * Work - "Work" - The work being done by the appliance (ranges from 0 - 1, where 1 is the appliance running at optimal "speed")
 * DamageChange - "DmgChng" - Determines how much damage is added to the appliance every clk (`Damage += DmgChng`). The threshold at which the appliance should die is 100 damage (`if(Damage >= 100){ Dead = 1 }`)
-
-# Example of an alternator script usage
-
-`ALT_DATA = alternator(...)` -Calling the function and gathering it's data in a var  
-`Voltage = ALT_DATA["Volt", number]` -Assigning the produced voltage from the alternator to another var  
-`Current = ALT_DATA["Curr", number]` -Assigning the produced current from the alternator to another var  
-(Of course you can add more depending on how many vars you need)
-
-It is really quite straight forward, the biggest mistake you can make is calling the function for every single var separately (like seriously, don't do that).
-
