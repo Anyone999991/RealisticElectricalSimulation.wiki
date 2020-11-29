@@ -12,10 +12,12 @@ This block contains all the available functions, basic info about them, their in
 List of all currently available functions and their input data.  
 Input info syntax: Var name - Var pos - Info  
 **Jump to function list:**
-* [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#permanent-magnet-alternator)
-* [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#excitated-alternator)
-* [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#permanent-magnet-dynamo)
-* [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#excitated-dynamo)
+* [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#permanent-magnet-alternator)
+* [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-alternator)
+* [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#permanent-magnet-dynamo)
+* [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-dynamo)
+* [DC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#dc-appliance)
+* [AC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#ac-appliance)
 
 ### Permanent magnet alternator
 _Overview:_ An alternator (a generator that produces AC current) with permanent magnets in the rotor (the magnets produce constant magnetic fields, therefor voltage is induced into the winding without the need of any external source).
@@ -46,7 +48,7 @@ _Input info:_
 * All the other inputs are the same as that of the perm. magnet alternator
 
 ### Permanent magnet dynamo
-_Overview:_ A dynamo (a generator that produces DC current) with permanent magnets in the rotor (see [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#permanent-magnet-alternator) for more info).
+_Overview:_ A dynamo (a generator that produces DC current) with permanent magnets in the rotor (see [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#permanent-magnet-alternator) for more info).
 
 _Name & Inputs:_ `permDynamo(GenRPM, NominalRPM, NEGATIVE, WindingNominalVoltage, WindingResistance, MaxResTorque)`
 
@@ -57,7 +59,7 @@ _Input info:_
 * All other inputs are identical to that of the alternator
 
 ### Excitated dynamo
-_Overview:_ A dynamo (a generator that produces DC current) with a coil in the rotor (see [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system,-functions-and-usage-examples#excitated-alternator) for more info).
+_Overview:_ A dynamo (a generator that produces DC current) with a coil in the rotor (see [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-alternator) for more info).
 
 _Name & Inputs:_ `excitatedDynamo(GenRPM, NominalRPM, EXC_POSITIVE:table, ExcWindVolt, ExcWindRes, NEGATIVE, WindingNominalVoltage, WindingResistance, MaxResTorque)`
 
