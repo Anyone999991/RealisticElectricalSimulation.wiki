@@ -16,8 +16,10 @@ Input info syntax: Var name - Var pos - Info
 * [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-alternator)
 * [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#permanent-magnet-dynamo)
 * [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-dynamo)
+* [DC Brushed permanent electromotor]()
 * [DC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#dc-appliance)
 * [AC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#ac-appliance)
+
 
 ### Permanent magnet alternator
 _Overview:_ An alternator (a generator that produces AC current) with permanent magnets in the rotor (the magnets produce constant magnetic fields, therefor voltage is induced into the winding without the need of any external source).
@@ -35,6 +37,7 @@ _Input info:_
 * StatorPhaseCount - The amount of phases of the alternator (1 or 3, 2 is forbidden)
 * MaxResTorque - 7 - Maximum resistive torque that can be produced on the rotor at nominal load (keep in mind that the torque WILL go over this value if extreme loads are present)
 
+
 ### Excitated alternator
 _Overview:_ An alternator (a generator that produces AC current) with a coil in the rotor (requires external power to produce magnetic fields which induce voltage into the stator winding, also known as "excitation").
 
@@ -47,6 +50,7 @@ _Input info:_
 * ExcWindRes - 4 - Excitation coil winding resistance (determines the operating current of the excitation coil)
 * All the other inputs are the same as that of the perm. magnet alternator
 
+
 ### Permanent magnet dynamo
 _Overview:_ A dynamo (a generator that produces DC current) with permanent magnets in the rotor (see [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#permanent-magnet-alternator) for more info).
 
@@ -58,6 +62,7 @@ _Input info:_
 * NEGATIVE - 3 - Negative terminal of the dynamo (see [Standards of power transfer](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Standards-of-power-transfer) for more info)
 * All other inputs are identical to that of the alternator
 
+
 ### Excitated dynamo
 _Overview:_ A dynamo (a generator that produces DC current) with a coil in the rotor (see [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-alternator) for more info).
 
@@ -66,6 +71,26 @@ _Name & Inputs:_ `excitatedDynamo(GenRPM, NominalRPM, EXC_POSITIVE:table, ExcWin
 _Input info:_
 * Excitation related inputs match those of the excitated alternator
 * All other inputs match those of the permanent magnet dynamo
+
+
+### DC Brushed permanent electromotor
+_Overview:_ An electromotor that runs on DC (brushed) with a pair of permanent magnets in the stator.
+
+_Name & Inputs:_ `permMotorDC(POSITIVE:table, WindingVolt, WindingResistance, MaxRPM, MaxTorque, LoadTorque, StartTorque, RotorWeight, CurRPM, CurTemp, Fried)`
+
+_Input info:_
+* POSITIVE - 1 - Power input for the electromotor (labeled POSITIVE because it's for a DC power system)
+* WindingVolt - 2 - The nominal voltage of the motor winding
+* WindingResistance - 3 - Resistance of the winding coil (sets the max current)
+* MaxRPM - 4 - Maximum running RPM of the motor
+* MaxTorque - 5 - Maximum produced torque from the motor (All torque values are in Nm)
+* LoadTorque - 6 - Opposing torque produced on the motor shaft (Use this to load the motor. Note: it WILL reverse the rotor rotation if it is kept constant)
+* StartTorque - 7 - Torque that the motor needs to overcome before successfully starting up (does not cut away from MaxTorque, only waits for the produced torque to go over this value)
+* RotorWeight - 8 - Sets the "weight" of the rotor. Ranges from 0.01 - 0.99, the higher the weight, the slower the RPM gain but also slower the RPM drop.
+* CurRPM - 9 - Current RPM of the motor. Usage discussed more in individual function setup. (link currently unavailable)
+* CurTemp - 10 - Current temperature of the motor winding. Same case as the CurRPM.
+* Fried - 11 - Tells the motor if the winding has friend due to "improper" usage (come on, you know you fried it on purpose). Same case as CurRPM.
+
 
 ### DC Appliance
 _Overview:_ An appliance is a basic script which allows you to turn the power from this system into a value ranging from 0 to 1. Use it to power anything that doesn't need a motor or any of the fancier scripts (for example a display). (This one is DC only)
@@ -78,6 +103,7 @@ _Input info:_
 * ApplianceResistance - 3 - The appliance nominal resistance (sets the current draw)
 * DmgWorkDrop - 4 - Appliance work drop due to damage (will be more discussed in function usage (PAGE NOT DONE YET))
 * Dead - 5 - Tells the script if the appliance is operational or not
+
 
 ### AC Appliance
 _Overview:_ An appliance that runs only on AC, otherwise it is identical to the DC one.
