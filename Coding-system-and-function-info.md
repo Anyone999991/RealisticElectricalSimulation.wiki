@@ -116,8 +116,9 @@ _Input info:_
 * PhaseCount - 5 - Amount of phases the appliance runs on
 * Last two inputs are the same as DC too
 
+
 ## Function outputs
-Information about the function outputs. Split into function groups, as described in [Function overview].  
+Information about the function outputs. Split into function groups, as noted in [Function overview](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#function-overview).  
 Syntax: Var name (additional info) - Key name - Var description (as of now, all variables returned are _numbers_)
 
 ### Generators
@@ -129,8 +130,19 @@ Syntax: Var name (additional info) - Key name - Var description (as of now, all 
 * RotorLoad - "Load" - The torque being created on the rotor (shaft) of the generator (Nm)
 * ExcNegative - "ExcNegative" (Excitated generators only) - The negative terminal of the excitation power input (excitation current draw, called Negative because it's DC)
 
+
 ### Appliances (The "do all" script)
 * NEGATIVE (DC only) - "NEGATIVE" - The negative terminal of the appliance (current draw for DC circuits)
 * NEUTRAL (AC only) - "NEUTRAL" - The neutral terminal of the appliance (current draw for AC circuits)
 * Work - "Work" - The work being done by the appliance (ranges from 0 - 1, where 1 is the appliance running at optimal "speed")
 * DamageChange - "DmgChng" - Determines how much damage is added to the appliance every clk (`Damage += DmgChng`). The threshold at which the appliance should die is 100 damage (`if(Damage >= 100){ Dead = 1 }`)
+
+
+### Electromotors
+* NEGATIVE (DC only) - "NEGATIVE" - Negative terminal of the motor (DC current draw)
+* NEUTRAL (AC only) - "NEUTRAL" - Neutral terminal of the motor (AC current draw)
+* RPMChng - "RPMChng" - Value for the change of the motor RPM. More info on the function usage page
+* Torque - "Torque" - Currently produced torque from the motor on the rotor (in Nm).
+* Power - "Power" - MECHANICAL power produced from the motor (in W).
+* TempChng - "TempChng" - Value for the change of the winding temperature. More info on the function usage page.
+
