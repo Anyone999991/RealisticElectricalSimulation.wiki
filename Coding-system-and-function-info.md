@@ -87,7 +87,7 @@ _Input info:_
 * LoadTorque - 6 - Opposing torque produced on the motor shaft (Use this to load the motor. Note: it WILL reverse the rotor rotation if it is kept constant)
 * StartTorque - 7 - Torque that the motor needs to overcome before successfully starting up (does not cut away from MaxTorque, only waits for the produced torque to go over this value)
 * RotorWeight - 8 - Sets the "weight" of the rotor. Ranges from 0.01 - 0.99, the higher the weight, the slower the RPM gain but also slower the RPM drop.
-* CurRPM - 9 - Current RPM of the motor. Usage discussed more in individual function setup. (link currently unavailable)
+* CurRPM - 9 - Current RPM of the motor. See [Function usage](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage) for more info.
 * CurTemp - 10 - Current temperature of the motor winding. Same case as the CurRPM.
 * Fried - 11 - Tells the motor if the winding has friend due to "improper" usage (come on, you know you fried it on purpose). Same case as CurRPM.
 
@@ -101,7 +101,7 @@ _Input info:_
 * POWER_IN - 1 - The power input of the appliance
 * ApplianceVoltage - 2 - The nominal running voltage of the appliance
 * ApplianceResistance - 3 - The appliance nominal resistance (sets the current draw)
-* DmgWorkDrop - 4 - Appliance work drop due to damage (will be more discussed in function usage (PAGE NOT DONE YET))
+* DmgWorkDrop - 4 - Appliance work drop due to damage (see [Function usage](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage) for more info)
 * Dead - 5 - Tells the script if the appliance is operational or not
 
 
