@@ -11,7 +11,7 @@ This block contains all the available functions, basic info about them, their in
 ## Function list and inputs
 List of all currently available functions and their input data.  
 Input info syntax: Var name - Var pos - Info  
-**Jump to function list:**
+**Jump to function:**
 * [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#permanent-magnet-alternator)
 * [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-alternator)
 * [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#permanent-magnet-dynamo)
