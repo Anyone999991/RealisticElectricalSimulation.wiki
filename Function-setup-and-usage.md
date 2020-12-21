@@ -1,6 +1,6 @@
 **WIP**
 This page covers the individual setup and usage of every script (function) currently available.  
-Info on input and output positions and names can be viewed [here](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info).
+Info on input and output positions and names can be viewed [here](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#function-overview).
 
 # Function list
 **Things to keep in mind:**  
@@ -21,8 +21,8 @@ Info on input and output positions and names can be viewed [here](https://github
 **List:**
 * [Permanent magnet alternator]()
 * [Excitated alternator]()
-* [Permanent magnet dynamo]()
-* [Excitated dynamo]()
+* [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage#permanent-magnet-dynamo)
+* [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage#excitated-dynamo)
 * [DC brushed permanent electromotor]()
 * [DC appliance]()
 * [AC appliance]()
