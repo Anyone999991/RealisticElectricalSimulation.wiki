@@ -8,3 +8,4 @@
    * [DC Brushed permanent electromotor](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#dc-brushed-permanent-electromotor)
    * [DC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#dc-appliance)
    * [AC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#ac-appliance)
+4. [Function setup and usage](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage)
