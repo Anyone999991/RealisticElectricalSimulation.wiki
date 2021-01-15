@@ -42,12 +42,16 @@ _Persists:_
 _Function setup:_  
 `DYNAMO_DATA = permDynamo(GenRPM, ~1500, NEGATIVE, ~230, ~23, ~100)`
 
-_Output gathering:_  
+_Output data gathering:_  
 `GenVoltage = DYNAMO_DATA["GenVoltage", number]`  
 `GenCurrent = DYNAMO_DATA["GenCurrent", number]`  
 `CurrType = DYNAMO_DATA["CurrType", number]`  
 `ResistiveTorque = DYNAMO_DATA["Load", number]`
 
+_Additional function code:_  
+`POSITIVE["Volt", number] = GenVoltage`   
+`POSITIVE["Curr", number] = GenCurrent`  
+`POSITIVE["CurrType", number] = CurrType`
 
 ## Excitated dynamo
 
@@ -66,3 +70,8 @@ _Output gathering:_
 `GenCurrent = DYNAMO_DATA["GenCurrent", number]`  
 `CurrType = DYNAMO_DATA["CurrType", number]`  
 `ResistiveTorque = DYNAMO_DATA["Load", number]`
+
+_Additional function code:_  
+`POSITIVE["Volt", number] = GenVoltage`   
+`POSITIVE["Curr", number] = GenCurrent`  
+`POSITIVE["CurrType", number] = CurrType`
