@@ -7,7 +7,7 @@ For telling the machine what type of current is being supplied, a key with the n
 
 Circuits that run on AC have two additional keys on top of the three "main" ones, named **"Freq"** and **"PhaseCount"**. As the names suggest, the first one indicates the frequency of the AC source in Hz, and the second one indactes phase count (1 - 3, if you use 2 you're weird lol).
 
-Note that power table names (as in the variable) should ideally reflect the current type they output (i.e. for a DC source it should be called something like POWER_OUT_DC).
+Note that power table names (as in the variable) should ideally reflect the current type they output (i.e. for a DC source it should be called something like NEGATIVE, for AC it shoud be called for example PHASE or PHASES (multi-phase systems)).
 
 ## Current draw
 
