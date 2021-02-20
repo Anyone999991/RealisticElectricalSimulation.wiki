@@ -35,8 +35,7 @@ _Input info:_
 * PolePairCount - 6 - The amount of pole-pairs in the stator (per phase). This, together with the running frequency, sets the nominal rotor RPM, according to the formula   
 `n = (f * 60) / p`, where n = RPM, f = frequency and p = pole-pair count
 * StatorPhaseCount - The amount of phases of the alternator (1 or 3, 2 is forbidden)
-* MaxResTorque - 7 - Maximum resistive torque that can be produced on the rotor at nominal load (keep in mind that the torque WILL go over this value if extreme loads are present)
-
+* MaxResTorque - 7 - Max torque created on the rotor at nominal load (scales linearly with current, will exceed this value if current exceeds nominal levels)
 
 ### Excitated alternator
 _Overview:_ An alternator (a generator that produces AC current) with a coil in the rotor (requires external power to produce magnetic fields which induce voltage into the stator winding, also known as "excitation").
@@ -76,7 +75,7 @@ _Input info:_
 ### DC Brushed permanent electromotor
 _Overview:_ An electromotor that runs on DC (brushed) with a pair of permanent magnets in the stator.
 
-_Name & Inputs:_ `permMotorDC(POSITIVE:table, WindingVolt, WindingResistance, MaxRPM, MaxTorque, LoadTorque, StartTorque, RotorWeight, CurRPM, CurTemp, Fried)`
+_Name & Inputs:_ `permMotorDC(POSITIVE:table, WindingVolt, WindingResistance, MaxRPM, MaxTorque, LoadTorque, RotorWeight, CurRPM, CurTemp, Fried)`
 
 _Input info:_
 * POSITIVE - 1 - Power input for the electromotor (labeled POSITIVE because it's for a DC power system)
@@ -85,11 +84,10 @@ _Input info:_
 * MaxRPM - 4 - Maximum running RPM of the motor
 * MaxTorque - 5 - Maximum produced torque from the motor (All torque values are in Nm)
 * LoadTorque - 6 - Opposing torque produced on the motor shaft (Use this to load the motor. Note: it WILL reverse the rotor rotation if it is kept constant)
-* StartTorque - 7 - Torque that the motor needs to overcome before successfully starting up (does not cut away from MaxTorque, only waits for the produced torque to go over this value)
-* RotorWeight - 8 - Sets the "weight" of the rotor. Ranges from 0.01 - 0.99, the higher the weight, the slower the RPM gain but also slower the RPM drop.
-* CurRPM - 9 - Current RPM of the motor. See [Function usage](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage) for more info.
-* CurTemp - 10 - Current temperature of the motor winding. Same case as the CurRPM.
-* Fried - 11 - Tells the motor if the winding has friend due to "improper" usage (come on, you know you fried it on purpose). Same case as CurRPM.
+* RotorWeight - 7 - Sets the "weight" of the rotor. Ranges from 0.01 - 0.99, the higher the weight, the slower the RPM gain but also slower the RPM drop.
+* CurRPM - 8 - Current RPM of the motor. See [Function usage](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage) for more info.
+* CurTemp - 9 - Current temperature of the motor winding. Same case as the CurRPM.
+* Fried - 10 - Tells the motor if the winding has friend due to "improper" usage (come on, you know you fried it on purpose). Same case as CurRPM.
 
 
 ### DC Appliance
