@@ -13,8 +13,8 @@ Note that power table names (as in the variable) should ideally reflect the curr
 
 **a) For DC circuits**
 
-Because DC systems don't consist of multiple phases but only of a positive and negative terminal, the current draw is the negative terminal. To ensure consistency, the name should be NEGATIVE (of course additional data can be added, such as NEGATIVE_COMBINED).
+Because DC systems don't consist of multiple phases but only of a positive and negative terminal, the current draw is the negative terminal. To ensure consistency, the name should be NEGATIVE (of course additional info can be added, such as NEGATIVE_COMBINED).
 
 **b) For AC circuits**
 
-For single-phase AC circuits, it's basically the same as DC, only with a different name. For three-phase circuits, however, the current draw is the _sum of all thre phases_ instead of current draw per phase, otherwise it's the same. As AC circuits usually use live and neutral wires, the name should be NEUTRAL (again, additional data is allowed).
+For single-phase AC circuits, it's basically the same as DC, only with a different name. For three-phase circuits, however, the current draw is the _sum of all thre phases_ instead of current draw per phase, otherwise it's the same. As AC circuits usually use live and neutral wires, the name should be NEUTRAL (again, additional info is allowed).
