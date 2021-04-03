@@ -3,7 +3,7 @@ This page covers the individual setup and usage of every script (function) curre
 Info on input and output positions and names can be viewed [here](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#function-overview).
 
 # Function list
-**Things to keep in mind:**  
+**Note:**  
 * All variable names are only reference. You can change them to your own liking.
 * All numbers can and should be changed to your needs (for example NominaRPM).
 * All varibles with * at the end are optional
