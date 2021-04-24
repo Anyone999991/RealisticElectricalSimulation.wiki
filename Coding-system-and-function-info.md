@@ -17,6 +17,7 @@ Input info syntax: Var name - Var pos - Info
 * [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#permanent-magnet-dynamo)
 * [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-dynamo)
 * [DC Brushed permanent electromotor](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#dc-brushed-permanent-electromotor)
+* [Induction electromotor]()
 * [DC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#dc-appliance)
 * [AC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#ac-appliance)
 
@@ -80,7 +81,7 @@ _Name & Inputs:_ `permMotorDC(POSITIVE:table, WindingVolt, WindingResistance, Ma
 _Input info:_
 * POSITIVE - 1 - Power input for the electromotor (labeled POSITIVE because it's for a DC power system)
 * WindingVolt - 2 - The nominal voltage of the motor winding
-* WindingResistance - 3 - Resistance of the winding coil (sets the max current)
+* WindingResistance - 3 - Resistance of the winding coil
 * MaxRPM - 4 - Maximum running RPM of the motor
 * MaxTorque - 5 - Maximum produced torque from the motor (All torque values are in Nm)
 * LoadTorque - 6 - Opposing torque produced on the motor shaft (Use this to load the motor. Note: it WILL reverse the rotor rotation if it is kept constant)
@@ -88,6 +89,22 @@ _Input info:_
 * CurRPM - 8 - Current RPM of the motor. See [Function usage](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage) for more info.
 * CurTemp - 9 - Current temperature of the motor winding. Same case as the CurRPM.
 * Fried - 10 - Tells the motor if the winding has friend due to "improper" usage (come on, you know you fried it on purpose). Same case as CurRPM.
+
+
+### Induction electromotor
+_Overview:_ An electromotor that runs on AC with a squirrel cage as the rotor.
+
+_Name & Inputs:_ `permMotorAC(PHASE:table, WindingVolt, WindingResistance, RunningFreq, PolePairCount, PhaseCount, MaxTorque, LoadTorque, RotorWeight, CurRPM, CurTemp, Fried)`
+
+_Input info:_
+* PHASE - 1 - Power input for the electromotor (labeled PHASE because it's for an AC power system)
+* WindingVolt - 2 - Nominal voltage of the stator winding
+* WindingResistance - 3 - Resistance of the stator winding
+* RunningFreq - 4 - Operating frequency of the electromotor (sets at which frequency the nominal RPM are reached)
+* PolePairCount - 5 - Sets the amount of pole-pairs in the stator winding. Together with the running frequency, this sets the nominal RPM according to the formula  
+`n = (f * 60) / p`, where n = nominal RPM, f = frequency, p = pole-pair count
+* PhaseCount - 6 - Amount of stator winding phases
+* The rest of the inputs are identical to that of the DC brushed electromotor
 
 
 ### DC Appliance
