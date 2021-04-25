@@ -84,11 +84,11 @@ _Input info:_
 * WindingResistance - 3 - Resistance of the winding coil
 * MaxRPM - 4 - Maximum running RPM of the motor
 * MaxTorque - 5 - Maximum produced torque from the motor (All torque values are in Nm)
-* LoadTorque - 6 - Opposing torque produced on the motor shaft (Use this to load the motor. Note: it WILL reverse the rotor rotation if it is kept constant)
-* RotorWeight - 7 - Sets the "weight" of the rotor. Ranges from 0.01 - 0.99, the higher the weight, the slower the RPM gain but also slower the RPM drop.
+* LoadTorque - 6 - Opposing torque produced on the motor shaft (Use this to load the motor. Note: it WILL reverse the rotor rotation if it is kept at a constant value)
+* RotorWeight - 7 - Sets the "weight" of the rotor. Ranges from 0.01 - 0.99, the higher the weight, the slower the RPM gain but also the slower the RPM drop.
 * CurRPM - 8 - Current RPM of the motor. See [Function usage](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage) for more info.
-* CurTemp - 9 - Current temperature of the motor winding. Same case as the CurRPM.
-* Fried - 10 - Tells the motor if the winding has friend due to "improper" usage (come on, you know you fried it on purpose). Same case as CurRPM.
+* CurTemp - 9 - Current temperature of the motor winding. Again, see [Function usage](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage) for more info.
+* Fried - 10 - Tells the motor if it died (I know it's called "Fried" but it generally counts as death of the motor instead).
 
 
 ### Induction electromotor
@@ -161,3 +161,7 @@ Syntax: Var name (additional info) - Key name - Var description (as of now, all 
 * Power - "Power" - MECHANICAL power produced from the motor (in W).
 * TempChng - "TempChng" - Value for the change of the winding temperature. More info on the function usage page.
 
+_Additional outputs:_
+* Slip (AC only) - "Slip" - Percentage between the RPM of the rotor and the stator field "RPM" (how much slower the rotor is spinning compared to the frequency of the input current)
+* MaxRPM (AC only) - "MaxRPM" - The maximum nominal RPM of the electromotor
+* StatorFieldRPM (AC only) - "SF_RPM" - The "RPM" of the magnetic field in the stator
