@@ -1,6 +1,6 @@
 **WIP**
 This page covers the individual setup and usage of every script (function) currently available.  
-Info on input and output positions and names can be viewed [here](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#function-overview).
+Information about inputs and outputs can be viewed [here](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#function-overview).
 
 # Function list
 **Note:**  
