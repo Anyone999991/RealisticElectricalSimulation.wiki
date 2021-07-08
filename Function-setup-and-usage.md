@@ -19,7 +19,7 @@ Information about inputs and outputs can be viewed [here](https://github.com/Any
 * Additional function code (if needed)
 
 **List:**
-* [Permanent magnet alternator]()
+* [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage#permanent-magnet-alternator)
 * [Excitated alternator]()
 * [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage#permanent-magnet-dynamo)
 * [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage#excitated-dynamo)
