@@ -30,6 +30,34 @@ Information about inputs and outputs can be viewed [here](https://github.com/Any
 
 # Individual function setup info
 
+## Permanent magnet alternator
+
+_Inputs/Outputs:_  
+`@inputs NEUTRAL GenRPM(only if this E2 does not include the mechanical power source for the dynamo)`  
+`@outputs [PHASE ALTERNATOR_DATA*]:table  GenVoltage* GenCurrent* CurrType* Freq* PhaseCount* ResistiveTorque*`
+
+_Persists:_  
+`@persist [ALTERNATOR_DATA#]:table GenVoltage# GenCurrent# CurrType# Freq# PhaseCount# ResistiveTorque#`
+
+_Function setup:_  
+`ALTERNATOR_DATA = permAlternator(GenRPM, NEUTRAL, ~230, ~23, ~1, ~1, ~100)`
+
+_Output data gathering:_  
+`GenVoltage = ALTERNATOR_DATA["GenVoltage", number]`  
+`GenCurrent = ALTERNATOR_DATA["GenCurrent", number]`  
+`CurrType = ALTERNATOR_DATA["CurrType", number]`  
+`Freq = ALTERNATOR_DATA["Freq", number]`  
+`PhaseCount = ALTERNATOR_DATA["PhaseCount", number]`  
+`ResistiveTorque = ALTERNATOR_DATA["Load", number]`
+
+
+_Additional function code:_  
+`PHASE["Volt", number] = GenVoltage`   
+`PHASE["Curr", number] = GenCurrent`  
+`PHASE["CurrType", number] = CurrType`  
+`PHASE["Freq", number] = Freq`  
+`PHASE["PhaseCount", number] = PhaseCount`  
+
 ## Permanent magnet dynamo
 
 _Inputs/Outputs:_  
