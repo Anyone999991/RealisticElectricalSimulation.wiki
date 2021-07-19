@@ -142,14 +142,15 @@ Syntax: Var name (additional info) - Key name - Var description (as of now, all 
 ### Generators
 * Voltage - "Volt" - The voltage being produced by the generator
 * Current - "Curr" - The current (amps) being produced by the generator
-* CurType - "CurrType" - The type of the produced current (see [Standards of power transfer](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Standards-of-power-transfer) for more information on this plus the two upcoming vars)
+* Current Type - "CurrType" - The type of the produced current (see [Standards of power transfer](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Standards-of-power-transfer) for more information on this plus the two upcoming vars)
 * Frequency (Alternators only) - "Freq" - The frequency of the output current
-* PhaseCount (Alternators only) - "PhaseCount" - The output phase count
-* RotorLoad - "Load" - The torque being created on the rotor (shaft) of the generator (Nm)
-* ExcNegative - "ExcNegative" (Excitated generators only) - The negative terminal of the excitation power input (excitation current draw, called Negative because it's DC)
+* Phase Count (Alternators only) - "PhaseCount" - The output phase count
+* Temperature Change - "TempChng" - By how much the temperature should change per execution
+* Rotor Load - "Load" - The torque being created on the rotor (shaft) of the generator (Nm)
+* Excitation Negative - "ExcNegative" (Excitated generators only) - The negative terminal of the excitation power input (excitation current draw, called Negative because it's DC)
 
 
-### Appliances (The "do all" script)
+### Appliances ***(NOT YET UPDATED)***
 * NEGATIVE (DC only) - "NEGATIVE" - The negative terminal of the appliance (current draw for DC circuits)
 * NEUTRAL (AC only) - "NEUTRAL" - The neutral terminal of the appliance (current draw for AC circuits)
 * Work - "Work" - The work being done by the appliance (ranges from 0 - 1, where 1 is the appliance running at optimal "speed")
@@ -157,14 +158,14 @@ Syntax: Var name (additional info) - Key name - Var description (as of now, all 
 
 
 ### Electromotors
-* NEGATIVE (DC only) - "NEGATIVE" - Negative terminal of the motor (DC current draw)
-* NEUTRAL (AC only) - "NEUTRAL" - Neutral terminal of the motor (AC current draw)
-* RPMChng - "RPMChng" - Value for the change of the motor RPM. More info on the function usage page
-* Torque - "Torque" - Currently produced torque from the motor on the rotor (in Nm).
-* Power - "Power" - MECHANICAL power produced from the motor (in W).
-* TempChng - "TempChng" - Value for the change of the winding temperature. More info on the function usage page.
+* NEGATIVE (DC only, table) - "NEGATIVE" - Negative terminal of the motor (DC current draw)
+* NEUTRAL (AC only, table) - "NEUTRAL" - Neutral terminal of the motor (AC current draw)
+* RPM Change - "RPMChng" - Value for the change of the motor RPM. More info on the function usage page
+* Torque - "Torque" - Currently produced torque from the motor on the rotor (in Nm)
+* Power - "Power" - MECHANICAL power produced from the motor (in kW)
+* Temperature Change - "TempChng" - Value for the change of the winding temperature
 
 _Additional outputs:_
 * Slip (AC only) - "Slip" - Percentage between the RPM of the rotor and the stator field "RPM" (how much slower the rotor is spinning compared to the frequency of the input current)
-* MaxRPM (AC only) - "MaxRPM" - The maximum nominal RPM of the electromotor
-* StatorFieldRPM (AC only) - "SF_RPM" - The "RPM" of the magnetic field in the stator
+* Maximum RPM (AC only) - "MaxRPM" - The maximum nominal RPM of the electromotor
+* Stator Field RPM (AC only) - "SF_RPM" - The "RPM" of the magnetic field in the stator
