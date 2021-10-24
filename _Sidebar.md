@@ -5,7 +5,7 @@
    * [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-alternator)
    * [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#permanent-magnet-dynamo)
    * [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-dynamo)
-   * [DC Brushed permanent electromotor](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#dc-brushed-permanent-electromotor)
+   * [DC Brushed permanent magnet electromotor](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#dc-brushed-permanent-magnet-electromotor)
    * [Induction electromotor](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#induction-electromotor)
    * [DC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#dc-appliance)
    * [AC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#ac-appliance)
