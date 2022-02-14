@@ -22,14 +22,14 @@ Addon Folder
 \_models
 |\_res
 | \_props
-|  \_ <props/subfolders>
+|  \_ <props/subfolders>  <--props go here or into subfolders
 |
 \_materials
  \_models
   \_res
-   \_ <vmt files>
+   \_ <vmt files>  <--vmt files go here
    \_ <vtf folders>
-    \_ <vtf files>
+    \_ <vtf files>  <--vtf files go here
 ```
 
 ## 2. [Models](https://developer.valvesoftware.com/wiki/Model):
