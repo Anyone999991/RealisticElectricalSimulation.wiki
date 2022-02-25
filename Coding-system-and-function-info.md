@@ -10,8 +10,7 @@ This block contains all the available functions, basic info about them, their in
 
 ## Function list and inputs
 List of all currently available functions and their input data.  
-Input info syntax: Var name - Var pos - Info  
-**Jump to function:**
+Input info syntax: Variable name - Variable position (in the function's input) - Information  
 * [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#permanent-magnet-alternator)
 * [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-alternator)
 * [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#permanent-magnet-dynamo)
@@ -24,26 +23,26 @@ Input info syntax: Var name - Var pos - Info
 
 
 ### Permanent magnet alternator
-_Overview:_ An alternator (a generator that produces AC current) with permanent magnets in the rotor (the magnets produce constant magnetic fields, therefor voltage is induced into the winding without the need of any external source (excluding the rotational force of course)).
+_Overview:_ An alternator (a generator that produces alternating current) with permanent magnets in the rotor (the magnets produce constant magnetic fields, therefor voltage is induced into the winding without the need of any external source (excluding the rotational force of course)).
 
 _Name & Inputs:_ `permAlternator(GenRPM, NEUTRAL:table, WindingNominalVoltage, WindingResistance, PolePairCount, StatorPhaseCount, MaxResTorque, CurTemp, AmbTemp, Dead)`
 
 _Input info:_
-* GenRPM - 1 - The alternator rotor RPM (coming from some sort of rotational power source)
+* GenRPM - 1 - The alternator rotor RPM (coming from the source of the rotation)
 * NEUTRAL - 2 - The neutral terminal of the alternator (see [Standards of power transfer](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Standards-of-power-transfer) for more info)
 * WindingNominalVoltage - 3 - Nominal induced voltage of the stator winding at nominal rotor RPM
 * WindingResistance - 4 - Resistance of the winding, determines maximum current output (I = U/R, note that this is resistance PER phase)
 * PolePairCount - 5 - The amount of pole-pairs in the stator (per phase). This, together with the running frequency, sets the nominal rotor RPM, according to the formula   
 `n = (50 * 60) / p`, where n = RPM, f = frequency and p = pole-pair count
-* StatorPhaseCount - 6 - The amount of phases of the alternator (1 or 3, 2 is "forbidden")
+* StatorPhaseCount - 6 - The quantity of specific cabling headed out of the alternator encasement (1 or 3, 2 is "forbidden")
 * MaxResTorque - 7 - Max torque created on the rotor at nominal load (scales linearly with current, will exceed this value if current exceeds nominal levels)
 * CurTemp - 8 - Current temperature of the stator winding, used for temperature calculations within the script
-* AmbTemp - 9 - Sets the ambient temperature of the alternator
+* AmbTemp - 9 - Sets the ambient temperature around the alternator (defines what the winding temperature levels off at)
 * Dead - 10 - Tells the alternator if it has failed beyond operation
 
 
 ### Excitated alternator
-_Overview:_ An alternator (a generator that produces AC current) with a coil in the rotor (requires external power to produce magnetic fields which induce voltage into the stator winding, also known as "excitation").
+_Overview:_ An alternator (a generator that produces alternating current) with a coil in the rotor (requires external power to produce magnetic fields which induce voltage into the stator winding, also known as "excitation").
 
 _Name & Inputs:_ `excitatedAlternator(GenRPM, EXC_POSITIVE:table, ExcWindingVolt, ExcWindingRes, NEUTRAL:table, WindingNominalVoltage, WindingResistance, PolePairCount, StatorPhaseCount, MaxResTorque, CurTemp, AmbTemp, Dead)`  
 
@@ -56,7 +55,7 @@ _Input info:_
 
 
 ### Permanent magnet dynamo
-_Overview:_ A dynamo (a generator that produces DC current) with permanent magnets in the rotor.
+_Overview:_ A dynamo (a generator that produces direct current) with permanent magnets in the rotor.
 
 _Name & Inputs:_ `permDynamo(GenRPM, NominalRPM, NEGATIVE:table, WindingNominalVoltage, WindingResistance, MaxResTorque, CurTemp, AmbTemp, Dead)`
 
@@ -68,7 +67,7 @@ _Input info:_
 
 
 ### Excitated dynamo
-_Overview:_ A dynamo (a generator that produces DC current) with a coil in the rotor (see [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-alternator) for more info).
+_Overview:_ A dynamo (a generator that produces direct current) with a coil in the rotor (see [Excitated alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#excitated-alternator) for more info).
 
 _Name & Inputs:_ `excitatedDynamo(GenRPM, NominalRPM, EXC_POSITIVE:table, ExcWindingVolt, ExcWindingRes, NEGATIVE:table, WindingNominalVoltage, WindingResistance, MaxResTorque, CurTemp, AmbTemp, Dead)`
 
@@ -78,7 +77,7 @@ _Input info:_
 
 
 ### DC Brushed permanent magnet electromotor
-_Overview:_ An electromotor that runs on DC (brushed) with a pair of permanent magnets in the stator.
+_Overview:_ An electromotor (brushed) that runs on direct current with a pair of permanent magnets in the stator.
 
 _Name & Inputs:_ `permMotorDC(POSITIVE:table, WindingVolt, WindingResistance, MaxRPM, MaxTorque, LoadTorque, RotorWeight, CurRPM, CurTemp, AmbTemp, Dead)`
 
@@ -86,18 +85,18 @@ _Input info:_
 * POSITIVE - 1 - Power input for the electromotor (labeled POSITIVE because it's for a DC power system)
 * WindingVolt - 2 - The nominal voltage of the motor winding
 * WindingResistance - 3 - Resistance of the winding coil
-* MaxRPM - 4 - Maximum running RPM of the motor
+* MaxRPM - 4 - Nominal (yeah I know different names) running RPM of the motor
 * MaxTorque - 5 - Maximum produced torque from the motor (in Nm)
-* LoadTorque - 6 - Opposing torque produced on the motor shaft (Use this to load the motor. Note: it WILL reverse the rotor rotation if it is kept at a constant value)
-* RotorWeight - 7 - Sets the "weight" of the rotor. Ranges from 0.01 - 0.99, the higher the weight, the slower the RPM gain but also the slower the RPM drop
+* LoadTorque - 6 - Opposing torque produced on the motor shaft (use this to load the motor)
+* RotorWeight - 7 - Sets an arbitrary rotor "weight". Ranges from 0.01 - 0.99, the higher the weight, the slower the RPM gain but also the slower the RPM drop
 * CurRPM - 8 - Current RPM of the motor. See [Function usage](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage) for more info
 * CurTemp - 9 - Current temperature of the motor winding. Again, see [Function usage](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage) for more info
-* AmbTemp - 10 - Current ambient temperature around the motor (the winding's temperature will attempt to reach this temperature when idle)
+* AmbTemp - 10 - Current ambient temperature around the motor (the winding's temperature will level off at this temperature when idle)
 * Dead - 11 - Tells the motor if it died
 
 
 ### Induction electromotor
-_Overview:_ An electromotor that runs on AC with a squirrel cage as the rotor.
+_Overview:_ An electromotor that runs on alternating current with a squirrel cage as the rotor (doesn't explain much does it?).
 
 _Name & Inputs:_ `permInductionMotor(PHASE:table, WindingVolt, WindingResistance, RunningFreq, PolePairCount, PhaseCount, MaxTorque, LoadTorque, RotorWeight, CurRPM, CurTemp, AmbTemp, Dead)`
 
@@ -105,7 +104,7 @@ _Input info:_
 * PHASE - 1 - Power input for the electromotor (labeled PHASE because it's for an AC power system)
 * WindingVolt - 2 - Nominal voltage of the stator winding
 * WindingResistance - 3 - Resistance of the stator winding
-* RunningFreq - 4 - Operating frequency of the electromotor (sets at which frequency the nominal RPM are reached)
+* RunningFreq - 4 - Operating frequency of the electromotor (sets at which frequency the nominal RPMs are reached)
 * PolePairCount - 5 - Sets the amount of pole-pairs in the stator winding. Together with the running frequency, this sets the nominal RPM according to the formula  
 `n = (f * 60) / p`, where n = nominal RPM, f = frequency, p = pole-pair count
 * PhaseCount - 6 - Amount of stator winding phases
@@ -113,14 +112,14 @@ _Input info:_
 
 
 ### DC Appliance
-_Overview:_ An appliance is a basic script which allows you to turn the power from this system into a value ranging from 0 to 1. Use it to power anything that doesn't need a motor or any of the fancier scripts (for example a display).
+_Overview:_ An appliance is a basic script which allows you to turn the power from this system into a value ranging from 0 to 1. Use it to power anything that doesn't need specialized script types (such as lighting, displays, computers, etc.)
 
 _Name & Inputs:_ `applianceDC(POSITIVE:table, ApplianceVoltage, ApplianceResistance, CurTemp, AmbTemp, Dead)`
 
 _Input info:_
 * POWER_IN - 1 - The power input of the appliance
 * ApplianceVoltage - 2 - The nominal running voltage of the appliance
-* ApplianceResistance - 3 - The appliance nominal resistance (sets the current draw)
+* ApplianceResistance - 3 - The appliance resistance (sets the nominal current draw)
 * CurTemp - 4 - The current temperature of the appliance
 * AmbTemp - 5 - The current ambient temperature around the appliance
 * Dead - 6 - Tells the script if the appliance is operational or not
@@ -149,11 +148,21 @@ _Input info:_
 * InternalResistance - 3 - The internal resistance of the rectifier (causes losses)
 
 
+### Parallel Circuit node
+_Overview:_ This function allows you to split one line into multiple branches. This is very useful for power hubs for example.
+
+_Name & Inputs:_ `parallelNode(PHASE_IN:table, NEUTRALS:table, SourceSeriesResistance)`
+
+_Input info:_
+* PHASE_IN - 1 - The input phase (note that while it is called phase, this script supports _all_ current types)
+* NEUTRALS - 2 - A table containing all the neutral tables from the individual appliances. Use `table(NEUTRAL_1, NEUTRAL_2, ..., NEUTRAL_N)` where _NEUTRAL_N_ is the specific neutral variable (can be named anything really).
+* SourceSeriesResistance - 3 - This is only really used for batteries or other sources which have internal resistances. The script accounts for the loss of voltage to make sure a voltage mismatch doesn't occur with those types of power source.
+
 
 
 ## Function outputs
 Information about the function outputs. Split into function groups, as noted in [Function overview](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#function-overview).  
-Syntax: Var name (additional info) - Key name - Var description (as of now, all variables returned are _numbers_)
+Syntax: Variable name (additional info in parentheses) - Key name - Variable description (as of right now, all variables returned are _numbers_)
 
 ### Generators
 * Voltage - "Volt" - The voltage being produced by the generator
@@ -162,24 +171,24 @@ Syntax: Var name (additional info) - Key name - Var description (as of now, all 
 * Frequency (Alternators only) - "Freq" - The frequency of the output current
 * Phase Count (Alternators only) - "PhaseCount" - The output phase count
 * Temperature Change - "TempChng" - Defines the temperature change per tick
-* Rotor Load - "Load" - The torque being created on the rotor (shaft) of the generator (Nm)
-* Excitation Negative - "ExcNegative" (Excitated generators only) - The negative terminal of the excitation power input (excitation current draw, called Negative because it's DC)
+* Rotor Load - "Load" - The torque being created on the rotor (shaft) of the generator
+* Excitation Negative (Excitated generators only) - "ExcNegative" - The negative terminal of the excitation power input (excitation current draw, called Negative because it's DC)
 
 
 ### Appliances
 * NEGATIVE (DC only) - "NEGATIVE" - The negative terminal of the appliance (current draw for DC circuits)
 * NEUTRAL (AC only) - "NEUTRAL" - The neutral terminal of the appliance (current draw for AC circuits)
 * Work - "Work" - The work being done by the appliance (ranges from 0 - 1, where 1 is the appliance running at optimal "speed")
-* Temperature Change - "TempChng" - Determines the change in appliance temperature per tick. The maximum temperature of an appliance at *nominal* current is `AmbientT + 60`. As for the temperature limit, set it to something like 95 °C (you can adjust this to your liking).
+* Temperature Change - "TempChng" - Determines the change in appliance temperature per tick
 
 
 ### Electromotors
 * NEGATIVE (DC only, table) - "NEGATIVE" - Negative terminal of the motor (DC current draw)
 * NEUTRAL (AC only, table) - "NEUTRAL" - Neutral terminal of the motor (AC current draw)
-* RPM Change - "RPMChng" - Value for the change of the motor RPM. More info on the function usage page
-* Torque - "Torque" - Currently produced torque from the motor on the rotor (in Nm)
-* Power - "Power" - MECHANICAL power produced from the motor (in kW)
-* Temperature Change - "TempChng" - Value for the change of the winding temperature per tick. Maximum temperature of the winding at *nominal* current is `AmbientT + 110`. The temperature limit should be somewhere around 105 °C.
+* RPM Change - "RPMChng" - Change of angular velocity per tick
+* Torque - "Torque" - Torque the motor is producing on it's rotor
+* Power - "Power" - _Mechanical_ power produced by the motor (in kW)
+* Temperature Change - "TempChng" - Value for the change of the winding temperature per tick
 
 _Additional outputs:_
 * Slip (AC only) - "Slip" - Percentage between the RPM of the rotor and the stator field "RPM" (how much slower the rotor is spinning compared to the frequency of the input current)
