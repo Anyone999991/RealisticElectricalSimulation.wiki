@@ -56,7 +56,28 @@ Again, these are not rules, rather only recommendations. So long as you know wha
 ***
 
 # Function usage
-Here's an explanation on how to use every single one of the scripts currently available for the RES lads.
+Here's an explanation on how to use every single one of the scripts currently available for the RES lads.  
+I will put similar (or identical) scripts into groups, so that my fingers don't fall off writing this.
+
+And here they are:
+* [Permanent magnet generators]()
+* [Excitated generators]()
+* [DC electric motors]()
+* [AC induction motors]()
+* [Appliances]()
+* [Batteries]()
+* [Switches and Contactors]()
+* [Miscellaneous]()
+
+
+## Syntax
+All of the listed groups follow a similar syntax for ease of reading:
+* Definitions - A list of necessary and optional variables to be defined before using the specific script
+* Prefix - Code needed before the function call part, as some functions require it
+* Function block - The block of code where the function gets called and it's data is received
+* Suffix - Additional code past the Function block, as some functions require it
+
+
 
 
 
