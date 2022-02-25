@@ -20,6 +20,7 @@ Input info syntax: Variable name - Variable position (in the function's input) -
 * [DC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#dc-appliance)
 * [AC Appliance](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#ac-appliance)
 * [Full bridge rectifier](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#full-bridge-rectifier-single-phase)
+* [Parallel circuit node](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#parallel-circuit-node)
 
 
 ### Permanent magnet alternator
