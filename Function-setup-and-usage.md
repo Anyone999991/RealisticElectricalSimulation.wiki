@@ -1,105 +1,62 @@
-**WIP**
-This page covers the individual setup and usage of every script (function) currently available.  
-Information about inputs and outputs can be viewed [here](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info#function-overview).
+This page covers the usage and setup of every function (or script if you will) in RES.  
 
-# Function list
-**Note:**  
-* All variable names are only reference. You can change them to your own liking.
-* All numbers can and should be changed to your needs (for example NominaRPM).
-* All varibles with * at the end are optional
-* All variables with # at the end should not be defined in @persists if they are defined in @outputs
-* All values with ~ before them can be substitued for an optional variable (for example if you want to have them in a config)
+***WIP***
 
-**Syntax:** 
-* Inputs/Outputs
-* Persists
-* Pre-function code (if needed) 
-* Function setup
-* Function output data gathering
-* Additional function code (if needed)
-
-**List:**
-* [Permanent magnet alternator](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage#permanent-magnet-alternator)
-* [Excitated alternator]()
-* [Permanent magnet dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage#permanent-magnet-dynamo)
-* [Excitated dynamo](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage#excitated-dynamo)
-* [DC brushed permanent electromotor]()
-* [DC appliance]()
-* [AC appliance]()
+# E2 Code structure
+Here I will describe how you *can* set up your E2 to work with the RES scripts (of course you can do it your own way, but this is how I usually do it not just for RES E2s).
 
 
-# Individual function setup info
+## Header and initialization
+When using specific initialization code blocks, you may run into an issue where one of the functions errors out upon duping the chip, saying it is undefined. This only occurs when you are using an initialization block of this type:
+```
+if(first()|dupefinished()){
+    <code init>
+}
+```
+It is quite apparent why it is the case; the E2 is technically running before the dupefinished function fires, therefor it could attempt to try running the script without it being defined. There is a way to fix this however. You can either switch the function `dupefinished()` for `duped()`, but this may cause other issues.  
+There is another way to get around this:
+1. In the header of the E2, define a persist called something like 'Run' (it is also a good idea to put `@trigger none` in there, unless you absolutely require not having it)
+2. Above the `if(first()|dupefinished())` block, create another block of code like this:
+```
+if(first()|duped()){
+    Run = 0
+}
+```
 
-## Permanent magnet alternator
+3. Put a _timer_ with the name "run" set to 500ms (this can be probably lower) into the initialization block
+4. Write another block of code below the initialization part as follows:
+```
+if(clk("run")){
+    Run = 1
+}
+if(Run){
+    timer("clk", 100)
+}
+```
 
-_Inputs/Outputs:_  
-`@inputs NEUTRAL GenRPM(only if this E2 does not include the mechanical power source for the dynamo)`  
-`@outputs [PHASE ALTERNATOR_DATA*]:table  GenVoltage* GenCurrent* CurrType* Freq* PhaseCount* ResistiveTorque*`
-
-_Persists:_  
-`@persist [ALTERNATOR_DATA#]:table GenVoltage# GenCurrent# CurrType# Freq# PhaseCount# ResistiveTorque#`
-
-_Function setup:_  
-`ALTERNATOR_DATA = permAlternator(GenRPM, NEUTRAL, ~230, ~23, ~1, ~1, ~100)`
-
-_Output data gathering:_  
-`GenVoltage = ALTERNATOR_DATA["GenVoltage", number]`  
-`GenCurrent = ALTERNATOR_DATA["GenCurrent", number]`  
-`CurrType = ALTERNATOR_DATA["CurrType", number]`  
-`Freq = ALTERNATOR_DATA["Freq", number]`  
-`PhaseCount = ALTERNATOR_DATA["PhaseCount", number]`  
-`ResistiveTorque = ALTERNATOR_DATA["Load", number]`
+As you already may be able to guess, this prolongs the start of the E2's clock timer (or interval). It is worth noting that all of this will not work if you place the functions outside of an `if(clk("clk"))` code block. In that case it would be better to use the first method I described. One of the downsides of this method is that there's a slight delay during every dupe of the E2, but personally it is not that big of an issue.
 
 
-_Additional function code:_  
-`PHASE["Volt", number] = GenVoltage`   
-`PHASE["Curr", number] = GenCurrent`  
-`PHASE["CurrType", number] = CurrType`  
-`PHASE["Freq", number] = Freq`  
-`PHASE["PhaseCount", number] = PhaseCount`  
+## Script usage
+As noted before, scripts should always be ran in an `if(clk("clk"))` code block (especially when using the delay method). Not only does it prevent them from being called "randomly" (assuming you omitted `@trigger none` in the header), but it also prevents them from erroring out. It also causes them to run precisely at the intervals set by the timer, which is a necessity for precision functions like these.  
 
-## Permanent magnet dynamo
+Here's an example:
+```
+if(clk("clk")){
+    #Some code here
 
-_Inputs/Outputs:_  
-`@inputs NEGATIVE GenRPM(only if this E2 does not include the mechanical power source for the dynamo)`  
-`@outputs [POSITIVE DYNAMO_DATA*]:table  GenVoltage* GenCurrent* CurrType* ResistiveTorque*`
+    DATA = function(A, B, C, D)
 
-_Persists:_  
-`@persist [DYNAMO_DATA#]:table GenVoltage# GenCurrent# CurrType# ResistiveTorque#`
+    #Some more code
+}
+```
 
-_Function setup:_  
-`DYNAMO_DATA = permDynamo(GenRPM, ~1500, NEGATIVE, ~230, ~23, ~100)`
+Again, these are not rules, rather only recommendations. So long as you know what you're doing, you can do it any way you'd like, I won't yell at you for the way you code, but enough rambling, let's get into the interesting stuff.
 
-_Output data gathering:_  
-`GenVoltage = DYNAMO_DATA["GenVoltage", number]`  
-`GenCurrent = DYNAMO_DATA["GenCurrent", number]`  
-`CurrType = DYNAMO_DATA["CurrType", number]`  
-`ResistiveTorque = DYNAMO_DATA["Load", number]`
+***
 
-_Additional function code:_  
-`POSITIVE["Volt", number] = GenVoltage`   
-`POSITIVE["Curr", number] = GenCurrent`  
-`POSITIVE["CurrType", number] = CurrType`
+# Function usage
+Here's an explanation on how to use every single one of the scripts currently available for the RES lads.
 
-## Excitated dynamo
 
-_Inputs/Outputs:_  
-`@inputs NEGATIVE EXC_POSTIVE:table GenRPM(only if this E2 does not include the mechanical power source for the dynamo)`  
-`@outputs [POSITIVE DYNAMO_DATA*]:table EXC_NEGATIVE  GenVoltage* GenCurrent* CurrType* ResistiveTorque*`
 
-_Persists:_  
-`@persist [DYNAMO_DATA#]:table GenVoltage# GenCurrent# CurrType# ResistiveTorque#`
-
-_Function setup:_  
-`DYNAMO_DATA = excitatedDynamo(GenRPM, ~1500, EXC_POSITIVE, ~24, ~48, NEGATIVE, ~230, ~23, ~100)`
-
-_Output gathering:_  
-`GenVoltage = DYNAMO_DATA["GenVoltage", number]`  
-`GenCurrent = DYNAMO_DATA["GenCurrent", number]`  
-`CurrType = DYNAMO_DATA["CurrType", number]`  
-`ResistiveTorque = DYNAMO_DATA["Load", number]`
-
-_Additional function code:_  
-`POSITIVE["Volt", number] = GenVoltage`   
-`POSITIVE["Curr", number] = GenCurrent`  
-`POSITIVE["CurrType", number] = CurrType`
