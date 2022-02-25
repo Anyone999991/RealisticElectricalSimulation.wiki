@@ -1,6 +1,4 @@
 # System overview
-THIS PAGE IS CURRENTLY WIP
-
 The current system relies on the use of custom scripts (functions), that each serve a specific purpose (depending on the machine you are creating). The functions are made to be compatible with as many appliances as possible.  
 The function output is _always_ a table containing all the important data it should return.  
 _Important:_ All E2s should run at **100 ms** intervals, as that is the interval that allows both smooth holo operation and makes math very easy. If you do run an E2 at higher or lower intervals, don't yell at me for the script not performing how it should.
@@ -202,3 +200,8 @@ _Additional outputs:_
 * Voltage - "Volt" - Produced voltage by the rectifier
 * Current - "Curr" - Produced current by the rectifier
 * Current type - "CurrType" - A static value (for now) that returns 0, identifying that the output current is DC
+
+
+### Parallel circuit node
+* NEUTRAL - "NEUTRAL" - Neutral terminal of the node (works for all current types)
+* PHASES - "PHASES" - This table contains the individual phases for every branch of the circuit. The key format is _PHASE_N_ where N is the current phase. This number directly correlates to that of the NEUTRALS input (so for example NEUTRAL_1 would have PHASE_1 as it's related output)
