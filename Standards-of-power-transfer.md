@@ -23,4 +23,4 @@ Both AC and DC systems use an identical set of values for telling the power sour
 
 **Back EMF** is electromotive force (or voltage) produced by the appliance that is opposing the voltage of the power source. As the BackEMF rises, the _total voltage_ in the circuit drops, therefor the flowing current also drops. This is most common for electric motors and batteries, as both of them lower the input current based on their specific parameters (for instance RPM/charge level).
 
-Again, just like with the power source, the names of the variables for current draw should reflect the type of current that system uses, i.e. a DC appliance should have the current draw var named something like 'NEGATIVE', and for AC 'NEUTRAL'.
+Again, just like with the power source, the names of the variables for current draw should reflect the type of current that system uses, i.e. a DC appliance should have the current draw var named something like `NEGATIVE`, and for AC `NEUTRAL`.
