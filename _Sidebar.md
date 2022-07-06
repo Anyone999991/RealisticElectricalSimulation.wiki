@@ -1,5 +1,5 @@
 1. [Home](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki)
 2. [Standards of power transfer](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Standards-of-power-transfer)
 3. [Function setup and usage](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-setup-and-usage)
-4. [WIP Function info](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Coding-system-and-function-info)
+4. [WIP Function info](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/Function-info)
 5. [RES Addon file structure](https://github.com/Anyone999991/RealisticElectricalSimulation/wiki/RES-Addon-file-structure)
